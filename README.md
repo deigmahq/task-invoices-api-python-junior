@@ -19,7 +19,8 @@ of gap.
 
 Expected: the API's total is the paper invoice's.
 
-To see it, from the repository root, in a Python shell:
+To see it, once it is set up (see Running it), from the repository root, in a Python shell
+(`.venv/bin/python`):
 
 ```python
 from datetime import date
@@ -57,13 +58,23 @@ print(invoice_total(eur), invoice_total(jpy))
 A total is in the smallest unit of the currency, so this prints `5633 2644`: 56.33 euros and 2,644
 yen.
 
+## What to send back
+
+About 30-45 minutes. Open a pull request on your copy of this repository, as you would at work, with
+a short description of what you changed and anything you noticed along the way.
+
 ## Running it
 
-Python 3.10 or newer.
+Python 3.10 or newer: `python3 --version` says which you have (the one in Apple's Command Line Tools,
+and Debian 11's, is 3.9: too old). From the repository root:
 
 ```
-python -m pip install -r requirements.txt
-python -m pytest
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest
 ```
+
+On Debian or Ubuntu, if the first command says `ensurepip` is not available, run
+`sudo apt install python3-venv` and try again.
 
 Totals are computed in `app/totals.py`; the statements are built in `billing/export.py`.
